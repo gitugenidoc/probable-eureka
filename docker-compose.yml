@@ -1,0 +1,125 @@
+version: "3.9"
+
+services:
+  # PostgreSQL - Primary Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: genidochayat-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-genidochayat}
+      POSTGRES_USER: ${POSTGRES_USER:-genidochayat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-genidochayat_secure_pwd_2026}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-genidochayat}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - genidochayat-net
+
+  # PgAdmin - PostgreSQL Management UI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: genidochayat-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@genidochayat.ma
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - genidochayat-net
+
+  # Redis - Cache & Sessions
+  redis:
+    image: redis:7-alpine
+    container_name: genidochayat-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - genidochayat-net
+
+  # Kafka - Event Bus
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: genidochayat-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - genidochayat-net
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: genidochayat-kafka
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    healthcheck:
+      test: kafka-broker-api-versions.sh --bootstrap-server localhost:9092 | grep -q ApiVersion
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - genidochayat-net
+
+  # Kafka UI - Kafka Management
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: genidochayat-kafka-ui
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_CLUSTERS_0_NAME: genidochayat
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    ports:
+      - "8080:8080"
+    networks:
+      - genidochayat-net
+
+  # MailHog - Email Testing
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: genidochayat-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - genidochayat-net
+
+networks:
+  genidochayat-net:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
