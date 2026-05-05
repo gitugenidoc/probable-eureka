@@ -1,0 +1,353 @@
+{
+  "info": {
+    "name": "GenidoChaYat Phase 2 - Patient Management",
+    "description": "Patient CRUD operations, medical records, allergies, conditions, vital signs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login (Get Access Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"dr_ahmed\",\n  \"password\": \"password123\",\n  \"hospital\": \"HCK\",\n  \"rememberMe\": false\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Create Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Hassan\",\n  \"email\": \"ahmed.hassan@example.com\",\n  \"phone\": \"+212612345678\",\n  \"dateOfBirth\": \"1985-03-15\",\n  \"gender\": \"M\",\n  \"nss\": \"1850315123456\",\n  \"healthcareId\": \"HE123456\",\n  \"address\": \"123 Rue Hassan II\",\n  \"city\": \"Casablanca\",\n  \"postalCode\": \"20000\",\n  \"country\": \"Morocco\",\n  \"bloodType\": \"O+\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/patients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients"]
+        }
+      }
+    },
+    {
+      "name": "3. Get All Patients",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients?limit=20&offset=0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Search Patients",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/search?q=Ahmed",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "Ahmed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Get Patient Detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Update Patient",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Hassan\",\n  \"email\": \"ahmed.hassan.updated@example.com\",\n  \"phone\": \"+212612345679\",\n  \"address\": \"456 Rue Hassan II\",\n  \"bloodType\": \"A+\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Add Allergy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"substance\": \"Penicillin\",\n  \"severity\": \"severe\",\n  \"reaction\": \"Anaphylaxis\",\n  \"notes\": \"Requires epinephrine kit\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/allergies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "allergies"]
+        }
+      }
+    },
+    {
+      "name": "8. Get Allergies",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/allergies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "allergies"]
+        }
+      }
+    },
+    {
+      "name": "9. Add Medical Condition",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cim10Code\": \"E11\",\n  \"conditionName\": \"Type 2 Diabetes Mellitus\",\n  \"status\": \"active\",\n  \"notes\": \"Diagnosed 2020, controlled with metformin\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/conditions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "conditions"]
+        }
+      }
+    },
+    {
+      "name": "10. Get Medical Conditions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/conditions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "conditions"]
+        }
+      }
+    },
+    {
+      "name": "11. Record Vital Signs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bpSystolic\": 120,\n  \"bpDiastolic\": 80,\n  \"heartRate\": 72,\n  \"temperature\": 37.2,\n  \"respiratoryRate\": 16,\n  \"o2Saturation\": 98,\n  \"weight\": 75.5,\n  \"height\": 180\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/vital-signs",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "vital-signs"]
+        }
+      }
+    },
+    {
+      "name": "12. Get Vital Signs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/vital-signs?limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "vital-signs"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Get Patient DPI (Medical Records)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}/dpi",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}", "dpi"]
+        }
+      }
+    },
+    {
+      "name": "14. Delete Patient",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/patients/{{patientId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "patients", "{{patientId}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "patientId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

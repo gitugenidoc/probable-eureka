@@ -1,0 +1,711 @@
+{
+  "info": {
+    "name": "GenidoChaYat - Phase 6: Billing & Invoicing",
+    "description": "Complete API collection for Phase 6 - Billing, Invoicing, Payments, Refunds, and Insurance Claims",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\",\n  \"hospitalId\": \"{{hospitalId}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Invoices - Create",
+      "item": [
+        {
+          "name": "Create Invoice from Consultation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"consultationId\": \"{{consultationId}}\",\n  \"items\": []\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices"]
+            },
+            "description": "Create invoice from consultation. System automatically:\n- Calculates consultation fee (300 MAD)\n- Adds pharmacy service fees (50 MAD per prescription)\n- Calculates tax (10% VAT)\n- Sets due date (30 days from creation)"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Invoice with Procedures",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"consultationId\": \"{{consultationId}}\",\n  \"items\": [\n    {\n      \"description\": \"X-Ray Chest\",\n      \"quantity\": 1,\n      \"unitPrice\": 200,\n      \"category\": \"procedure\"\n    },\n    {\n      \"description\": \"Blood Test\",\n      \"quantity\": 1,\n      \"unitPrice\": 150,\n      \"category\": \"procedure\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices"]
+            },
+            "description": "Create invoice with additional procedure/service items"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Invoices - Retrieve",
+      "item": [
+        {
+          "name": "Get Invoice by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}?hospitalId={{hospitalId}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices", "{{invoiceId}}"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                }
+              ]
+            },
+            "description": "Get complete invoice with all line items. Cached for 1 hour."
+          },
+          "response": []
+        },
+        {
+          "name": "List All Invoices (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices?hospitalId={{hospitalId}}&limit=10&offset=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Get all invoices summary for admin dashboard (paginated)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Patient Invoices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/patients/{{patientId}}/invoices?hospitalId={{hospitalId}}&status=&limit=50&offset=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "patients",
+                "{{patientId}}",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Get all invoices for specific patient. Can filter by status (draft, issued, paid, partial, refunded)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Patient Invoices (Filtered by Status)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/patients/{{patientId}}/invoices?hospitalId={{hospitalId}}&status=paid&limit=50&offset=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "patients",
+                "{{patientId}}",
+                "invoices"
+              ],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "status",
+                  "value": "paid"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Get patient invoices filtered by status"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Record Cash Payment - Full Amount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"paymentMethod\": \"cash\",\n  \"amount\": 330,\n  \"referenceNumber\": \"CASH-20260510-001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/payments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "payments"
+              ]
+            },
+            "description": "Record cash payment for invoice. Updates invoice status to 'paid' if full amount."
+          },
+          "response": []
+        },
+        {
+          "name": "Record Card Payment - Partial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"paymentMethod\": \"card\",\n  \"amount\": 200,\n  \"referenceNumber\": \"CARD-20260510-123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/payments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "payments"
+              ]
+            },
+            "description": "Record partial card payment. Updates invoice status to 'partial'."
+          },
+          "response": []
+        },
+        {
+          "name": "Record Bank Transfer Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"paymentMethod\": \"bank_transfer\",\n  \"amount\": 330,\n  \"referenceNumber\": \"TRANSFER-2026051001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/payments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "payments"
+              ]
+            },
+            "description": "Record bank transfer payment"
+          },
+          "response": []
+        },
+        {
+          "name": "Record Insurance Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"paymentMethod\": \"insurance\",\n  \"amount\": 330,\n  \"referenceNumber\": \"INS-CLAIM-2026051001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/payments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "payments"
+              ]
+            },
+            "description": "Record insurance payment (claim approved by insurer)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Refunds",
+      "item": [
+        {
+          "name": "Process Full Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"amount\": 330,\n  \"reason\": \"Patient requested cancellation\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/refunds",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices", "{{invoiceId}}", "refunds"]
+            },
+            "description": "Process full refund for invoice. Updates invoice status to 'refunded'."
+          },
+          "response": []
+        },
+        {
+          "name": "Process Partial Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"amount\": 150,\n  \"reason\": \"Partial service not received\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/refunds",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices", "{{invoiceId}}", "refunds"]
+            },
+            "description": "Process partial refund. Updates invoice status to 'partial_refund'."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Insurance Claims",
+      "item": [
+        {
+          "name": "Generate Insurance Claim - CIMR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"insuranceProvider\": \"CIMR\",\n  \"insurancePolicy\": \"POL-2023-001234\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/insurance-claims",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "insurance-claims"
+              ]
+            },
+            "description": "Generate insurance claim from invoice. Claim status starts as 'submitted'."
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Insurance Claim - SAHAM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hospitalId\": \"{{hospitalId}}\",\n  \"insuranceProvider\": \"SAHAM\",\n  \"insurancePolicy\": \"POL-2023-005678\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/insurance-claims",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "billing",
+                "invoices",
+                "{{invoiceId}}",
+                "insurance-claims"
+              ]
+            },
+            "description": "Generate insurance claim for SAHAM insurer"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistics & Reporting",
+      "item": [
+        {
+          "name": "Get Billing Statistics (Date Range)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/statistics?hospitalId={{hospitalId}}&startDate=2026-05-01&endDate=2026-05-31",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "statistics"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-31"
+                }
+              ]
+            },
+            "description": "Get billing statistics for date range including total revenue, paid amount, average invoice, etc."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Statistics (Current Month)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/statistics?hospitalId={{hospitalId}}&startDate=2026-05-01&endDate=2026-05-31",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "statistics"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-05-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-05-31"
+                }
+              ]
+            },
+            "description": "Update start and end dates for current billing period"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Export Invoice as PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/export?hospitalId={{hospitalId}}&format=pdf",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices", "{{invoiceId}}", "export"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "format",
+                  "value": "pdf"
+                }
+              ]
+            },
+            "description": "Export invoice as PDF. In production, this generates actual PDF file."
+          },
+          "response": []
+        },
+        {
+          "name": "Export Invoice as CSV",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/api/billing/invoices/{{invoiceId}}/export?hospitalId={{hospitalId}}&format=csv",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "billing", "invoices", "{{invoiceId}}", "export"],
+              "query": [
+                {
+                  "key": "hospitalId",
+                  "value": "{{hospitalId}}"
+                },
+                {
+                  "key": "format",
+                  "value": "csv"
+                }
+              ]
+            },
+            "description": "Export invoice as CSV"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "adminToken",
+      "value": "your_jwt_token_here",
+      "description": "JWT token from admin login"
+    },
+    {
+      "key": "hospitalId",
+      "value": "hospital-uuid",
+      "description": "Hospital ID (UUID)"
+    },
+    {
+      "key": "patientId",
+      "value": "patient-uuid",
+      "description": "Patient ID (UUID)"
+    },
+    {
+      "key": "consultationId",
+      "value": "consultation-uuid",
+      "description": "Consultation/Encounter ID (UUID)"
+    },
+    {
+      "key": "invoiceId",
+      "value": "invoice-uuid",
+      "description": "Invoice ID (UUID)"
+    }
+  ]
+}

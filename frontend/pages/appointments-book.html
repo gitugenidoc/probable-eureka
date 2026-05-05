@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prendre un rendez-vous - GeniDoc Hayat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8f9ff;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+      }
+      .card {
+        @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+      }
+      .btn-primary {
+        @apply px-6 py-3 bg-cyan-700 text-white rounded-lg hover:opacity-90 transition font-medium;
+      }
+      .input {
+        @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="max-w-6xl mx-auto py-8 px-4">
+      <!-- Header -->
+      <div class="mb-8">
+        <a
+          href="/dashboard-patient.html"
+          class="text-cyan-600 hover:text-cyan-700 font-medium mb-4 inline-flex items-center gap-2"
+        >
+          <span class="material-symbols-outlined">arrow_back</span>Retour
+        </a>
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">
+          Prendre un rendez-vous
+        </h1>
+        <p class="text-gray-500">
+          Sélectionnez un médecin et une date disponible
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Specialist Selection -->
+        <div class="lg:col-span-1">
+          <div class="card">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">
+              Spécialité médicale
+            </h2>
+
+            <div id="specialties" class="space-y-2">
+              <button
+                class="specialty-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:border-cyan-600 hover:bg-cyan-50 transition"
+                data-specialty="cardiologie"
+              >
+                <p class="font-medium text-gray-900">🫀 Cardiologie</p>
+                <p class="text-xs text-gray-500">Cœur et vaisseaux</p>
+              </button>
+              <button
+                class="specialty-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:border-cyan-600 hover:bg-cyan-50 transition"
+                data-specialty="dermatologie"
+              >
+                <p class="font-medium text-gray-900">🩹 Dermatologie</p>
+                <p class="text-xs text-gray-500">Peau et cheveux</p>
+              </button>
+              <button
+                class="specialty-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:border-cyan-600 hover:bg-cyan-50 transition"
+                data-specialty="gastro"
+              >
+                <p class="font-medium text-gray-900">🔬 Gastroentérologie</p>
+                <p class="text-xs text-gray-500">Système digestif</p>
+              </button>
+              <button
+                class="specialty-btn w-full text-left px-4 py-3 rounded-lg border-2 border-transparent hover:border-cyan-600 hover:bg-cyan-50 transition"
+                data-specialty="medecin-general"
+              >
+                <p class="font-medium text-gray-900">👨‍⚕️ Médecin généraliste</p>
+                <p class="text-xs text-gray-500">Consultation générale</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctors & Availability -->
+        <div class="lg:col-span-2">
+          <!-- Doctors List -->
+          <div class="card mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">
+              Médecins disponibles
+            </h2>
+
+            <div id="doctors" class="space-y-4">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Date & Time Selection -->
+          <div class="card mb-8 hidden" id="dateTimeSection">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Date et heure</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Date</label
+                >
+                <input id="appointmentDate" type="date" class="input" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Heure</label
+                >
+                <select id="appointmentTime" class="input">
+                  <option value="">Sélectionnez une heure</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Motif de la consultation</label
+              >
+              <textarea
+                id="consultationReason"
+                placeholder="Décrivez votre motif de visite..."
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+                rows="4"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="card hidden" id="confirmationSection">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Confirmation</h2>
+
+            <div class="space-y-4 mb-6">
+              <div
+                class="flex justify-between items-center pb-2 border-b border-gray-200"
+              >
+                <span class="text-gray-600">Médecin</span>
+                <span class="font-medium text-gray-900" id="confirmDoctor"
+                  >-</span
+                >
+              </div>
+              <div
+                class="flex justify-between items-center pb-2 border-b border-gray-200"
+              >
+                <span class="text-gray-600">Date & Heure</span>
+                <span class="font-medium text-gray-900" id="confirmDateTime"
+                  >-</span
+                >
+              </div>
+              <div
+                class="flex justify-between items-center pb-2 border-b border-gray-200"
+              >
+                <span class="text-gray-600">Motif</span>
+                <span
+                  class="font-medium text-gray-900 text-right"
+                  id="confirmReason"
+                  style="max-width: 50%"
+                ></span>
+              </div>
+            </div>
+
+            <button id="bookBtn" class="w-full btn-primary mb-3">
+              <span class="material-symbols-outlined inline mr-2">check</span
+              >Confirmer le rendez-vous
+            </button>
+            <button
+              id="editBtn"
+              class="w-full px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+            >
+              Modifier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/lib/api-client.js"></script>
+    <script>
+      const API_BASE = "/api";
+      let selectedDoctorId = null;
+      let selectedDate = null;
+      let selectedTime = null;
+
+      // Specialty Selection
+      document.querySelectorAll(".specialty-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          document
+            .querySelectorAll(".specialty-btn")
+            .forEach((b) =>
+              b.classList.remove("border-cyan-600", "bg-cyan-50"),
+            );
+          btn.classList.add("border-cyan-600", "bg-cyan-50");
+
+          const specialty = btn.dataset.specialty;
+          await loadDoctors(specialty);
+        });
+      });
+
+      // Load Doctors
+      async function loadDoctors(specialty) {
+        try {
+          const response = await fetch(
+            `${API_BASE}/practitioners?specialty=${specialty}`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+              },
+            },
+          );
+          const doctors = await response.json();
+
+          const html = doctors
+            .map(
+              (doc) => `
+          <div class="doctor-card p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-cyan-600 hover:bg-cyan-50 transition"
+               data-doctor-id="${doc.id}"
+               data-doctor-name="${doc.firstName} ${doc.lastName}">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h3 class="font-bold text-gray-900">Dr. ${doc.firstName} ${doc.lastName}</h3>
+                <p class="text-sm text-gray-500">${doc.specialty}</p>
+              </div>
+              <span class="material-symbols-outlined text-yellow-500">star</span>
+            </div>
+            <div class="flex gap-4 text-xs text-gray-600">
+              <span>✓ ${doc.experienceYears} ans d'expérience</span>
+              <span>👥 ${doc.patientCount || 0} patients</span>
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+
+          document.getElementById("doctors").innerHTML = html;
+
+          document.querySelectorAll(".doctor-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              document
+                .querySelectorAll(".doctor-card")
+                .forEach((c) =>
+                  c.classList.remove("border-cyan-600", "bg-cyan-50"),
+                );
+              card.classList.add("border-cyan-600", "bg-cyan-50");
+
+              selectedDoctorId = card.dataset.doctorId;
+              document
+                .getElementById("dateTimeSection")
+                .classList.remove("hidden");
+              loadAvailableSlots(selectedDoctorId);
+            });
+          });
+        } catch (error) {
+          console.error("Error loading doctors:", error);
+        }
+      }
+
+      // Load Available Slots
+      async function loadAvailableSlots(doctorId) {
+        try {
+          const response = await fetch(
+            `${API_BASE}/practitioners/${doctorId}/availability`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+              },
+            },
+          );
+          const availability = await response.json();
+
+          const select = document.getElementById("appointmentTime");
+          select.innerHTML = '<option value="">Sélectionnez une heure</option>';
+
+          availability.slots.forEach((slot) => {
+            const option = document.createElement("option");
+            option.value = slot.time;
+            option.textContent = slot.time;
+            select.appendChild(option);
+          });
+        } catch (error) {
+          console.error("Error loading availability:", error);
+        }
+      }
+
+      // Date Change
+      document
+        .getElementById("appointmentDate")
+        .addEventListener("change", (e) => {
+          selectedDate = e.target.value;
+          loadAvailableSlots(selectedDoctorId);
+        });
+
+      document
+        .getElementById("appointmentTime")
+        .addEventListener("change", (e) => {
+          selectedTime = e.target.value;
+          if (selectedDate && selectedTime && selectedDoctorId) {
+            showConfirmation();
+          }
+        });
+
+      function showConfirmation() {
+        const doctorName = document.querySelector(
+          `[data-doctor-id="${selectedDoctorId}"]`,
+        )?.dataset.doctorName;
+        const reason = document.getElementById("consultationReason").value;
+
+        document.getElementById("confirmDoctor").textContent =
+          `Dr. ${doctorName}`;
+        document.getElementById("confirmDateTime").textContent =
+          `${new Date(selectedDate).toLocaleDateString("fr-FR")} à ${selectedTime}`;
+        document.getElementById("confirmReason").textContent =
+          reason || "Non spécifié";
+
+        document.getElementById("dateTimeSection").classList.add("hidden");
+        document
+          .getElementById("confirmationSection")
+          .classList.remove("hidden");
+      }
+
+      document.getElementById("editBtn")?.addEventListener("click", () => {
+        document.getElementById("confirmationSection").classList.add("hidden");
+        document.getElementById("dateTimeSection").classList.remove("hidden");
+      });
+
+      document
+        .getElementById("bookBtn")
+        ?.addEventListener("click", async () => {
+          try {
+            const response = await fetch(`${API_BASE}/appointments`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
+              },
+              body: JSON.stringify({
+                practitionerId: selectedDoctorId,
+                startTime: `${selectedDate}T${selectedTime}`,
+                reason: document.getElementById("consultationReason").value,
+              }),
+            });
+
+            if (response.ok) {
+              alert("Rendez-vous confirmé!");
+              window.location.href = "/dashboard-patient.html";
+            } else {
+              alert("Erreur lors de la réservation");
+            }
+          } catch (error) {
+            console.error("Error booking appointment:", error);
+          }
+        });
+    </script>
+  </body>
+</html>

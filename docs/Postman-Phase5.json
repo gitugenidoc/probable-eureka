@@ -1,0 +1,472 @@
+{
+  "info": {
+    "name": "GenidoChaYat Phase 5 - Prescription Management",
+    "description": "Phase 5 API endpoints for prescription management and pharmacy operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Prescriptions",
+      "item": [
+        {
+          "name": "List Patient Prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/patient/p-001?limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "patient", "p-001"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prescription Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/{{prescription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "{{prescription_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/active/p-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "active", "p-001"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Issue Prescription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/{{prescription_id}}/issue",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "{{prescription_id}}", "issue"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prescription Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/queue?status=issued&limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "queue"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "issued"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Refills Available",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/refills/{{prescription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "refills", "{{prescription_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prescription Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/stats?dateFrom=2024-03-01&dateTo=2024-03-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "stats"],
+              "query": [
+                {
+                  "key": "dateFrom",
+                  "value": "2024-03-01"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2024-03-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Medications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/search?q=metformin&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "prescriptions", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "metformin"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Medication Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{doctor_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/prescriptions/medications/{{medication_id}}",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "prescriptions",
+                "medications",
+                "{{medication_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pharmacy Operations",
+      "item": [
+        {
+          "name": "Dispense Medication",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prescriptionId\": \"{{prescription_id}}\",\n  \"batchNumber\": \"BATCH-2024-001\",\n  \"expiryDate\": \"2025-03-15\",\n  \"quantityDispensed\": 30,\n  \"unitPrice\": 2.50,\n  \"totalPrice\": 75.00,\n  \"notes\": \"Counseled patient on usage\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/dispense",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "dispense"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pharmacy Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/queue?limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "queue"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dispensing History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/dispensing/{{prescription_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "dispensing", "{{prescription_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Medication Inventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/inventory?medicationId={{medication_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "inventory"],
+              "query": [
+                {
+                  "key": "medicationId",
+                  "value": "{{medication_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expired Medications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/expired",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "expired"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Medication Expired",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pharmacist_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/expired/{{dispensing_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "expired", "{{dispensing_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pharmacy Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pharmacy/stats?dateFrom=2024-03-01&dateTo=2024-03-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "pharmacy", "stats"],
+              "query": [
+                {
+                  "key": "dateFrom",
+                  "value": "2024-03-01"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2024-03-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "doctor_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pharmacist_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "patient_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "prescription_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "medication_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dispensing_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
