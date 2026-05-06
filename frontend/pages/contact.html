@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contactez-nous - GeniDoc Hayat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8f9ff;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+      }
+      .card {
+        @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+      }
+      .btn-primary {
+        @apply px-6 py-3 bg-cyan-700 text-white rounded-lg hover:opacity-90 transition font-medium;
+      }
+      .input {
+        @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="max-w-6xl mx-auto py-16 px-4">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h1 class="text-5xl font-bold text-gray-900 mb-4">Contactez-nous</h1>
+        <p class="text-xl text-gray-500">
+          Nous sommes là pour vous aider. N'hésitez pas à nous contacter
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        <!-- Contact Info -->
+        <div class="card">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-cyan-700"
+                >location_on</span
+              >
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Adresse</h3>
+          </div>
+          <p class="text-gray-600 mb-4">
+            GeniDoc Hayat<br />
+            Rabat, Maroc 10000<br />
+            Zone technopark
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-green-700"
+                >phone</span
+              >
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Téléphone</h3>
+          </div>
+          <p class="text-gray-600 mb-2">
+            <a
+              href="tel:+212123456789"
+              class="text-cyan-600 hover:text-cyan-700"
+              >+212 1 2345 6789</a
+            >
+          </p>
+          <p class="text-gray-500 text-sm">Lun-Ven: 09:00 - 18:00 CET</p>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-purple-700"
+                >mail</span
+              >
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">Email</h3>
+          </div>
+          <p class="text-gray-600 mb-2">
+            <a
+              href="mailto:contact@genidoc.ma"
+              class="text-cyan-600 hover:text-cyan-700"
+              >contact@genidoc.ma</a
+            >
+          </p>
+          <p class="text-gray-500 text-sm">Réponse en 24h</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">
+          Envoyez-nous un message
+        </h2>
+
+        <form id="contactForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Nom</label
+              >
+              <input id="name" type="text" required class="input" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Email</label
+              >
+              <input id="email" type="email" required class="input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Téléphone</label
+              >
+              <input id="phone" type="tel" class="input" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Sujet</label
+              >
+              <select id="subject" required class="input">
+                <option value="">Sélectionnez un sujet</option>
+                <option value="support">Support technique</option>
+                <option value="billing">Facturation</option>
+                <option value="partnership">Partenariat</option>
+                <option value="other">Autre</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2"
+              >Message</label
+            >
+            <textarea
+              id="message"
+              required
+              rows="6"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-600"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input
+              id="accept-privacy"
+              type="checkbox"
+              required
+              class="w-4 h-4"
+            />
+            <label class="text-sm text-gray-600">
+              J'accepte la
+              <a href="/privacy.html" class="text-cyan-600 hover:text-cyan-700"
+                >politique de confidentialité</a
+              >
+            </label>
+          </div>
+
+          <button type="submit" class="w-full btn-primary">
+            <span class="material-symbols-outlined inline mr-2">send</span
+            >Envoyer le message
+          </button>
+        </form>
+
+        <div
+          id="successMsg"
+          class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-lg"
+        >
+          <p class="text-green-700">
+            ✓ Message envoyé avec succès! Nous vous répondrons sous peu.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const formData = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+          };
+
+          try {
+            const response = await fetch("/api/contact/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(formData),
+            });
+
+            if (response.ok) {
+              document.getElementById("contactForm").reset();
+              document.getElementById("successMsg").classList.remove("hidden");
+              setTimeout(() => {
+                document.getElementById("successMsg").classList.add("hidden");
+              }, 5000);
+            }
+          } catch (error) {
+            alert("Erreur lors de l'envoi du message");
+          }
+        });
+    </script>
+  </body>
+</html>

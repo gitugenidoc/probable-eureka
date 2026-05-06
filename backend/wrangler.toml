@@ -1,0 +1,13 @@
+name = "genidochayat-api"
+main = "src/cloudflare-worker.js"
+compatibility_date = "2024-05-06"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CORS_ORIGIN = "https://your-frontend-domain.com"
+ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "genidochayat-db"
+database_id = "f114d2c9-ffc8-4d3c-9f11-3bd55730fa72"

@@ -1,29 +1,16 @@
 {
   "name": "genidochayat",
   "version": "0.0.1",
-  "description": "Platform de Santé Numérique Marocaine - GenidoChaYat",
-  "license": "MIT",
+  "description": "Platforme de sante numerique marocaine - GenidoChaYat",
   "private": true,
   "workspaces": [
-    "backend/api-gateway",
-    "backend/services/*",
-    "backend/shared",
-    "frontend"
+    "frontend",
+    "backend"
   ],
   "scripts": {
-    "install-all": "npm install",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "npm run dev --workspace=backend/api-gateway",
-    "dev:frontend": "npm run dev --workspace=frontend",
-    "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
-    "lint": "npm run lint --workspaces",
-    "docker:up": "docker-compose up -d",
-    "docker:down": "docker-compose down",
-    "docker:logs": "docker-compose logs -f",
-    "docker:clean": "docker-compose down -v"
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:backend": "npm --prefix backend run start"
   }
 }

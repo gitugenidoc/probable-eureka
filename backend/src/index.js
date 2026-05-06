@@ -21,7 +21,10 @@ const consultationRoutes = require("./routes/consultations");
 const prescriptionRoutes = require("./routes/prescriptions");
 const billingRoutes = require("./routes/billing");
 const digitalCardRoutes = require("./routes/digital-cards");
+const dmpRoutes = require("./routes/dmp-api");
 const fhirRoutes = require("./routes/fhir");
+const organizationRoutes = require("./routes/organization-api");
+const cardRoutes = require("./routes/card-api");
 const { authenticateToken, rbacMiddleware } = require("./middleware/auth");
 const errorHandler = require("./middleware/error-handler");
 
@@ -95,11 +98,14 @@ app.use("/api/consultations", authenticateToken, consultationRoutes);
 app.use("/api/prescriptions", authenticateToken, prescriptionRoutes);
 app.use("/api/billing", authenticateToken, billingRoutes);
 app.use("/api/digital-cards", authenticateToken, digitalCardRoutes);
+app.use("/api/dmp", authenticateToken, dmpRoutes);
+app.use("/api/organization", authenticateToken, organizationRoutes);
+app.use("/api/card", cardRoutes);
 
 // ============================================================================
 // FHIR Routes (Public for SIH Integration - with API Key)
 // ============================================================================
-app.use("/api/fhir", fhirRoutes);
+app.use("/api/fhir", authenticateToken, fhirRoutes);
 
 // ============================================================================
 // Error Handler
@@ -169,7 +175,7 @@ async function startServer() {
       console.log(`✓ API Gateway listening on port ${PORT}`);
       console.log(`   Health check: http://localhost:${PORT}/health`);
       console.log(
-        `   Supported hospitals: ${require("./src/lib/ldap-service").getSupportedHospitals().join(", ")}`,
+        `   Supported hospitals: ${require("./lib/ldap-service").getSupportedHospitals().join(", ")}`,
       );
     });
   } catch (error) {

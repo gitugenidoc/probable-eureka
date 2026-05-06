@@ -6,9 +6,9 @@
 const express = require("express");
 const router = express.Router();
 const { v4: uuidv4 } = require("uuid");
-const auth = require("../middleware/auth");
+const { authenticateToken } = require("../middleware/auth");
 const { checkPermission } = require("../middleware/permission-checker");
-const billingService = require("./../../services/billing-service");
+const billingService = require("../lib/billing-service");
 
 /**
  * POST /api/billing/invoices
@@ -18,7 +18,7 @@ const billingService = require("./../../services/billing-service");
  */
 router.post(
   "/invoices",
-  auth,
+  authenticateToken,
   checkPermission("billing:create"),
   async (req, res) => {
     try {
@@ -55,7 +55,7 @@ router.post(
  */
 router.get(
   "/invoices/:invoiceId",
-  auth,
+  authenticateToken,
   checkPermission("billing:read"),
   async (req, res) => {
     try {
@@ -90,7 +90,7 @@ router.get(
  */
 router.get(
   "/patients/:patientId/invoices",
-  auth,
+  authenticateToken,
   checkPermission("billing:read"),
   async (req, res) => {
     try {
@@ -133,7 +133,7 @@ router.get(
  */
 router.post(
   "/invoices/:invoiceId/payments",
-  auth,
+  authenticateToken,
   checkPermission("billing:update"),
   async (req, res) => {
     try {
@@ -178,7 +178,7 @@ router.post(
  */
 router.post(
   "/invoices/:invoiceId/refunds",
-  auth,
+  authenticateToken,
   checkPermission("billing:update"),
   async (req, res) => {
     try {
@@ -222,7 +222,7 @@ router.post(
  */
 router.get(
   "/statistics",
-  auth,
+  authenticateToken,
   checkPermission("billing:read"),
   async (req, res) => {
     try {
@@ -260,7 +260,7 @@ router.get(
  */
 router.post(
   "/invoices/:invoiceId/insurance-claims",
-  auth,
+  authenticateToken,
   checkPermission("billing:create"),
   async (req, res) => {
     try {
@@ -301,7 +301,7 @@ router.post(
  */
 router.get(
   "/invoices",
-  auth,
+  authenticateToken,
   checkPermission("billing:read"),
   async (req, res) => {
     try {
@@ -340,7 +340,7 @@ router.get(
  */
 router.get(
   "/invoices/:invoiceId/export",
-  auth,
+  authenticateToken,
   checkPermission("billing:read"),
   async (req, res) => {
     try {

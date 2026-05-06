@@ -3,8 +3,8 @@
  * Handles protected routes and authentication redirects
  */
 
+import React, { useEffect } from "react";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
 import { useAuthStore } from "./auth-store";
 
 export const withProtectedRoute = (Component, requiredRole = null) => {

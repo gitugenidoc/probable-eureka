@@ -7,10 +7,20 @@ const JWT_EXPIRY = process.env.JWT_EXPIRY || "15m";
 const JWT_REFRESH_EXPIRY = process.env.JWT_REFRESH_EXPIRY || "7d";
 
 // Generate JWT Token
-function generateToken(userId, hospitalId) {
-  return jwt.sign({ userId, hospitalId }, JWT_SECRET, {
-    expiresIn: JWT_EXPIRY,
-  });
+function generateToken(payloadOrUserId, hospitalIdOrExpiry, maybeExpiry) {
+  if (typeof payloadOrUserId === "object" && payloadOrUserId !== null) {
+    return jwt.sign(payloadOrUserId, JWT_SECRET, {
+      expiresIn: hospitalIdOrExpiry || JWT_EXPIRY,
+    });
+  }
+
+  return jwt.sign(
+    { userId: payloadOrUserId, hospitalId: hospitalIdOrExpiry },
+    JWT_SECRET,
+    {
+      expiresIn: maybeExpiry || JWT_EXPIRY,
+    },
+  );
 }
 
 // Generate Refresh Token

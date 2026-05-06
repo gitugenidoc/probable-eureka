@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DMP Patient - GeniDoc Hayat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #000000;
+        --secondary: #00687a;
+        --secondary-container: #57dffe;
+        --primary-container: #131b2e;
+        --surface: #f8f9ff;
+        --on-surface: #1a1a1a;
+        --on-surface-variant: #666666;
+        --error: #ba1a1a;
+        --outline-variant: #c6c6cd;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--surface);
+        color: var(--on-surface);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+
+      .tab-button {
+        @apply px-6 py-3 font-medium transition-all border-b-2 border-transparent;
+      }
+
+      .tab-button.active {
+        @apply border-secondary text-secondary;
+      }
+
+      .tab-button:not(.active) {
+        @apply text-on-surface-variant hover:text-on-surface;
+      }
+
+      .card {
+        @apply bg-white rounded-xl border border-outline-variant shadow-sm p-6;
+      }
+
+      .section-title {
+        @apply text-lg font-semibold text-on-surface mb-4;
+      }
+
+      .badge {
+        @apply inline-block px-3 py-1 rounded-full text-sm font-medium;
+      }
+
+      .badge-success {
+        @apply bg-green-100 text-green-700;
+      }
+
+      .badge-warning {
+        @apply bg-yellow-100 text-yellow-700;
+      }
+
+      .badge-danger {
+        @apply bg-red-100 text-red-700;
+      }
+
+      .badge-info {
+        @apply bg-blue-100 text-blue-700;
+      }
+
+      .icon-button {
+        @apply w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-low transition-colors;
+      }
+
+      .input-field {
+        @apply w-full px-4 py-2 border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent;
+      }
+
+      .btn-primary {
+        @apply px-6 py-2 bg-secondary text-white rounded-lg hover:opacity-90 transition-opacity font-medium;
+      }
+
+      .btn-secondary {
+        @apply px-6 py-2 bg-surface-container-low text-on-surface rounded-lg hover:bg-gray-300 transition-colors font-medium border border-outline-variant;
+      }
+
+      .timeline {
+        @apply relative;
+      }
+
+      .timeline-item {
+        @apply flex mb-6;
+      }
+
+      .timeline-marker {
+        @apply w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-bold mr-4 flex-shrink-0;
+      }
+
+      .timeline-content {
+        @apply flex-1;
+      }
+
+      .data-row {
+        @apply flex justify-between items-center py-3 border-b border-outline-variant;
+      }
+
+      .data-row:last-child {
+        @apply border-b-0;
+      }
+
+      .label {
+        @apply text-on-surface-variant text-sm;
+      }
+
+      .value {
+        @apply text-on-surface font-medium;
+      }
+
+      .loading {
+        @apply text-center py-8 text-on-surface-variant;
+      }
+
+      .error-message {
+        @apply bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg;
+      }
+
+      .success-message {
+        @apply bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg;
+      }
+    </style>
+  </head>
+  <body class="bg-surface">
+    <!-- Navigation Header -->
+    <nav
+      class="sticky top-0 z-50 bg-white border-b border-outline-variant shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-4">
+          <img
+            src="/public/images/GeniDoc_IeHF2025.png"
+            alt="GeniDoc Hayat"
+            class="h-10"
+          />
+          <h1 class="text-2xl font-bold text-on-surface">
+            Dossier Médical Personnel
+          </h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="printBtn" class="icon-button" title="Imprimer">
+            <span class="material-symbols-outlined">print</span>
+          </button>
+          <button id="downloadBtn" class="icon-button" title="Télécharger">
+            <span class="material-symbols-outlined">download</span>
+          </button>
+          <button id="shareBtn" class="icon-button" title="Partager">
+            <span class="material-symbols-outlined">share</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <!-- Patient Info Card -->
+      <div
+        class="card mb-8 bg-gradient-to-r from-primary-container to-secondary-container/20"
+      >
+        <div class="flex justify-between items-start">
+          <div>
+            <h2
+              class="text-3xl font-bold text-on-surface mb-2"
+              id="patientName"
+            >
+              Chargement...
+            </h2>
+            <div class="flex gap-8 text-on-surface-variant">
+              <div>
+                <span class="label">ID Patient:</span>
+                <span class="value block" id="patientId">-</span>
+              </div>
+              <div>
+                <span class="label">Date de naissance:</span>
+                <span class="value block" id="patientBirth">-</span>
+              </div>
+              <div>
+                <span class="label">Genre:</span>
+                <span class="value block" id="patientGender">-</span>
+              </div>
+              <div>
+                <span class="label">Tél:</span>
+                <span class="value block" id="patientPhone">-</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="badge badge-success">DMP Actif</span>
+            <p class="text-sm text-on-surface-variant mt-2">
+              Mis à jour: <span id="lastUpdated">-</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert if any -->
+      <div id="alertContainer"></div>
+
+      <!-- Tabs Navigation -->
+      <div
+        class="flex gap-0 border-b border-outline-variant mb-8 bg-white rounded-t-lg"
+      >
+        <button class="tab-button active" data-tab="summary">
+          <span class="material-symbols-outlined inline mr-2">dashboard</span
+          >Résumé
+        </button>
+        <button class="tab-button" data-tab="allergies">
+          <span class="material-symbols-outlined inline mr-2"
+            >warning_amber</span
+          >Allergies
+        </button>
+        <button class="tab-button" data-tab="medications">
+          <span class="material-symbols-outlined inline mr-2">medication</span
+          >Médicaments
+        </button>
+        <button class="tab-button" data-tab="consultations">
+          <span class="material-symbols-outlined inline mr-2"
+            >calendar_month</span
+          >Consultations
+        </button>
+        <button class="tab-button" data-tab="exams">
+          <span class="material-symbols-outlined inline mr-2">assessment</span
+          >Examens
+        </button>
+        <button class="tab-button" data-tab="vaccinations">
+          <span class="material-symbols-outlined inline mr-2">vaccines</span
+          >Vaccinations
+        </button>
+        <button class="tab-button" data-tab="documents">
+          <span class="material-symbols-outlined inline mr-2">folder</span
+          >Documents
+        </button>
+        <button class="tab-button" data-tab="access">
+          <span class="material-symbols-outlined inline mr-2">lock</span>Accès &
+          Audit
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="bg-white rounded-b-lg p-8">
+        <!-- Summary Tab -->
+        <div id="summary" class="tab-content">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Allergies Summary -->
+            <div class="card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="label">Allergies</p>
+                  <p class="text-3xl font-bold text-error" id="allergyCount">
+                    0
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-3xl text-error"
+                  >warning_amber</span
+                >
+              </div>
+              <div id="allergyList" class="mt-4 text-sm"></div>
+            </div>
+
+            <!-- Active Medications Summary -->
+            <div class="card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="label">Médicaments actifs</p>
+                  <p
+                    class="text-3xl font-bold text-secondary"
+                    id="medicationCount"
+                  >
+                    0
+                  </p>
+                </div>
+                <span class="material-symbols-outlined text-3xl text-secondary"
+                  >medication</span
+                >
+              </div>
+              <div id="medicationList" class="mt-4 text-sm"></div>
+            </div>
+
+            <!-- Recent Consultations -->
+            <div class="card">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="label">Dernière consultation</p>
+                  <p class="value block" id="lastConsultation">-</p>
+                </div>
+                <span class="material-symbols-outlined text-3xl text-secondary"
+                  >calendar_month</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Timeline -->
+          <div class="section-title">
+            <span class="material-symbols-outlined inline mr-2">history</span
+            >Activité récente
+          </div>
+          <div class="timeline" id="recentActivity"></div>
+        </div>
+
+        <!-- Allergies Tab -->
+        <div id="allergies" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Allergies enregistrées</h3>
+            <button class="btn-primary" id="addAllergyBtn">
+              <span class="material-symbols-outlined inline mr-2">add</span
+              >Ajouter
+            </button>
+          </div>
+          <div id="allergiesList"></div>
+        </div>
+
+        <!-- Medications Tab -->
+        <div id="medications" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Médicaments actifs</h3>
+            <button class="btn-primary" id="addMedicationBtn">
+              <span class="material-symbols-outlined inline mr-2">add</span
+              >Ajouter
+            </button>
+          </div>
+          <div id="medicationsList"></div>
+        </div>
+
+        <!-- Consultations Tab -->
+        <div id="consultations" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Historique des consultations</h3>
+            <button class="btn-primary" id="addConsultationBtn">
+              <span class="material-symbols-outlined inline mr-2">add</span
+              >Nouvelle
+            </button>
+          </div>
+          <div id="consultationsList"></div>
+        </div>
+
+        <!-- Exams Tab -->
+        <div id="exams" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Résultats d'examens</h3>
+            <button class="btn-primary" id="addExamBtn">
+              <span class="material-symbols-outlined inline mr-2">add</span
+              >Ajouter
+            </button>
+          </div>
+          <div id="examsList"></div>
+        </div>
+
+        <!-- Vaccinations Tab -->
+        <div id="vaccinations" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Calendrier de vaccinations</h3>
+            <button class="btn-primary" id="addVaccinationBtn">
+              <span class="material-symbols-outlined inline mr-2">add</span
+              >Ajouter
+            </button>
+          </div>
+          <div id="vaccinationsList"></div>
+        </div>
+
+        <!-- Documents Tab -->
+        <div id="documents" class="tab-content hidden">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="section-title">Documents médicaux</h3>
+            <button class="btn-primary" id="addDocumentBtn">
+              <span class="material-symbols-outlined inline mr-2">upload</span
+              >Uploader
+            </button>
+          </div>
+          <div id="documentsList"></div>
+        </div>
+
+        <!-- Access & Audit Tab -->
+        <div id="access" class="tab-content hidden">
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <h3 class="section-title">Accès autorisés</h3>
+              <div id="accessList"></div>
+            </div>
+            <div>
+              <h3 class="section-title">Historique d'accès (Audit)</h3>
+              <div id="auditLog" class="max-h-96 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE =
+        window.__API_BASE__ ||
+        "https://genidochayat-api.asenhaji2.workers.dev/api";
+      const FHIR_BASE =
+        window.__FHIR_BASE__ ||
+        "https://genidochayat-api.asenhaji2.workers.dev/api/fhir";
+
+      // Get patient ID from URL parameter
+      const patientId =
+        new URLSearchParams(window.location.search).get("patientId") ||
+        "patient-001";
+      const practitionerId =
+        localStorage.getItem("practitionerId") || "practitioner-001";
+
+      // Tab switching
+      document.querySelectorAll(".tab-button").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const tabName = e.currentTarget.dataset.tab;
+          switchTab(tabName);
+        });
+      });
+
+      function switchTab(tabName) {
+        // Hide all tabs
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((tab) => tab.classList.add("hidden"));
+        document
+          .querySelectorAll(".tab-button")
+          .forEach((btn) => btn.classList.remove("active"));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.remove("hidden");
+        event.target.closest(".tab-button").classList.add("active");
+
+        // Load tab data
+        loadTabData(tabName);
+      }
+
+      // Load DMP data
+      async function loadDMP() {
+        try {
+          const response = await fetch(
+            `${API_BASE}/dmp/${patientId}?practitionerId=${practitionerId}`,
+          );
+          const dmp = await response.json();
+
+          // Populate patient info
+          const identity = dmp.sections.identity;
+          document.getElementById("patientName").textContent =
+            `${identity.firstName} ${identity.lastName}`;
+          document.getElementById("patientId").textContent = dmp.patientId;
+          document.getElementById("patientBirth").textContent = new Date(
+            identity.birthDate,
+          ).toLocaleDateString("fr-FR");
+          document.getElementById("patientGender").textContent =
+            identity.gender === "male" ? "Homme" : "Femme";
+          document.getElementById("patientPhone").textContent =
+            dmp.sections.contact.phone;
+          document.getElementById("lastUpdated").textContent = new Date(
+            dmp.updatedAt,
+          ).toLocaleDateString("fr-FR");
+
+          // Load summary
+          loadSummary(dmp);
+        } catch (error) {
+          showAlert("Erreur lors du chargement du DMP", "error");
+          console.error(error);
+        }
+      }
+
+      function loadSummary(dmp) {
+        // Allergies
+        document.getElementById("allergyCount").textContent =
+          dmp.sections.allergies.length;
+        const allergyItems = dmp.sections.allergies
+          .slice(0, 3)
+          .map((a) => `<span class="badge badge-danger">${a.substance}</span>`)
+          .join(" ");
+        document.getElementById("allergyList").innerHTML =
+          allergyItems ||
+          '<p class="text-on-surface-variant">Aucune allergie</p>';
+
+        // Medications
+        document.getElementById("medicationCount").textContent =
+          dmp.sections.medications.length;
+        const medItems = dmp.sections.medications
+          .slice(0, 3)
+          .map(
+            (m) => `<span class="badge badge-info">${m.medicationName}</span>`,
+          )
+          .join(" ");
+        document.getElementById("medicationList").innerHTML =
+          medItems || '<p class="text-on-surface-variant">Aucun médicament</p>';
+
+        // Last consultation
+        if (dmp.sections.consultations.length > 0) {
+          const last =
+            dmp.sections.consultations[dmp.sections.consultations.length - 1];
+          document.getElementById("lastConsultation").textContent = new Date(
+            last.date,
+          ).toLocaleDateString("fr-FR");
+        }
+
+        // Recent activity timeline
+        const activities = [
+          ...dmp.sections.consultations.map((c) => ({
+            type: "consultation",
+            data: c,
+          })),
+          ...dmp.sections.medications.map((m) => ({
+            type: "medication",
+            data: m,
+          })),
+        ]
+          .sort(
+            (a, b) =>
+              new Date(b.data.date || b.data.prescriptionDate) -
+              new Date(a.data.date || a.data.prescriptionDate),
+          )
+          .slice(0, 5);
+
+        const timeline = activities
+          .map(
+            (act) => `
+        <div class="timeline-item">
+          <div class="timeline-marker">${act.type === "consultation" ? "📋" : "💊"}</div>
+          <div class="timeline-content">
+            <p class="value">${act.type === "consultation" ? `Consultation - ${act.data.specialty}` : `Médicament - ${act.data.medicationName}`}</p>
+            <p class="label">${new Date(act.data.date || act.data.prescriptionDate).toLocaleDateString("fr-FR")}</p>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+
+        document.getElementById("recentActivity").innerHTML =
+          timeline || '<p class="text-on-surface-variant">Aucune activité</p>';
+      }
+
+      async function loadTabData(tabName) {
+        try {
+          const response = await fetch(
+            `${API_BASE}/dmp/${patientId}?practitionerId=${practitionerId}`,
+          );
+          const dmp = await response.json();
+
+          switch (tabName) {
+            case "allergies":
+              renderAllergies(dmp.sections.allergies);
+              break;
+            case "medications":
+              renderMedications(dmp.sections.medications);
+              break;
+            case "consultations":
+              renderConsultations(dmp.sections.consultations);
+              break;
+            case "exams":
+              renderExams(dmp.sections.examinations);
+              break;
+            case "vaccinations":
+              renderVaccinations(dmp.sections.immunizations);
+              break;
+            case "documents":
+              renderDocuments(dmp.sections.documents);
+              break;
+            case "access":
+              renderAccess(dmp);
+              break;
+          }
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      function renderAllergies(allergies) {
+        const html = allergies
+          .map(
+            (a) => `
+        <div class="card mb-4">
+          <div class="flex justify-between items-start">
+            <div class="flex-1">
+              <h4 class="value">${a.substance}</h4>
+              <p class="label">Sévérité: <span class="badge badge-warning">${a.severity}</span></p>
+              <p class="label">Manifestations: ${a.manifestation}</p>
+            </div>
+            <span class="badge badge-danger">${a.status}</span>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("allergiesList").innerHTML =
+          html ||
+          '<p class="text-on-surface-variant">Aucune allergie enregistrée</p>';
+      }
+
+      function renderMedications(medications) {
+        const html = medications
+          .map(
+            (m) => `
+        <div class="card mb-4">
+          <div class="data-row">
+            <span class="label">Médicament</span>
+            <span class="value">${m.medicationName}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Posologie</span>
+            <span class="value">${m.dosage} - ${m.frequency}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Prescrit par</span>
+            <span class="value">${m.prescriber}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Raison</span>
+            <span class="value">${m.reason}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Statut</span>
+            <span class="badge badge-success">${m.status}</span>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("medicationsList").innerHTML =
+          html ||
+          '<p class="text-on-surface-variant">Aucun médicament actif</p>';
+      }
+
+      function renderConsultations(consultations) {
+        const html = consultations
+          .map(
+            (c) => `
+        <div class="card mb-4">
+          <div class="data-row">
+            <span class="label">Date</span>
+            <span class="value">${new Date(c.date).toLocaleDateString("fr-FR")}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Médecin</span>
+            <span class="value">${c.practitionerName}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Spécialité</span>
+            <span class="value">${c.specialty}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Diagnostic</span>
+            <span class="value">${c.diagnosis}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Observations</span>
+            <span class="value">${c.findings || "-"}</span>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("consultationsList").innerHTML =
+          html || '<p class="text-on-surface-variant">Aucune consultation</p>';
+      }
+
+      function renderExams(exams) {
+        const html = exams
+          .map(
+            (e) => `
+        <div class="card mb-4">
+          <div class="data-row">
+            <span class="label">Type d'examen</span>
+            <span class="value">${e.type}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Date</span>
+            <span class="value">${new Date(e.date).toLocaleDateString("fr-FR")}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Résultats</span>
+            <span class="value">${e.results}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Interprétation</span>
+            <span class="value">${e.interpretation}</span>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("examsList").innerHTML =
+          html || '<p class="text-on-surface-variant">Aucun examen</p>';
+      }
+
+      function renderVaccinations(vaccinations) {
+        const html = vaccinations
+          .map(
+            (v) => `
+        <div class="card mb-4">
+          <div class="data-row">
+            <span class="label">Vaccin</span>
+            <span class="value">${v.vaccineName}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Date</span>
+            <span class="value">${new Date(v.date).toLocaleDateString("fr-FR")}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Dose</span>
+            <span class="value">${v.dose}</span>
+          </div>
+          <div class="data-row">
+            <span class="label">Prochaine dose</span>
+            <span class="value">${v.nextDue ? new Date(v.nextDue).toLocaleDateString("fr-FR") : "À déterminer"}</span>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("vaccinationsList").innerHTML =
+          html || '<p class="text-on-surface-variant">Aucune vaccination</p>';
+      }
+
+      function renderDocuments(documents) {
+        const html = documents
+          .map(
+            (d) => `
+        <div class="card mb-4">
+          <div class="flex justify-between items-start">
+            <div class="flex-1">
+              <h4 class="value">${d.title}</h4>
+              <p class="label">Type: ${d.type}</p>
+              <p class="label">Uploadé: ${new Date(d.uploadDate).toLocaleDateString("fr-FR")}</p>
+            </div>
+            <a href="${d.fileUrl}" target="_blank" class="icon-button">
+              <span class="material-symbols-outlined">download</span>
+            </a>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        document.getElementById("documentsList").innerHTML =
+          html || '<p class="text-on-surface-variant">Aucun document</p>';
+      }
+
+      function renderAccess(dmp) {
+        // TODO: Fetch access permissions and audit logs
+        document.getElementById("accessList").innerHTML =
+          '<p class="text-on-surface-variant">Chargement...</p>';
+        document.getElementById("auditLog").innerHTML =
+          '<p class="text-on-surface-variant">Chargement...</p>';
+      }
+
+      function showAlert(message, type = "info") {
+        const alert = document.createElement("div");
+        alert.className =
+          type === "error" ? "error-message" : "success-message";
+        alert.textContent = message;
+        document.getElementById("alertContainer").appendChild(alert);
+        setTimeout(() => alert.remove(), 5000);
+      }
+
+      // Print functionality
+      document
+        .getElementById("printBtn")
+        .addEventListener("click", () => window.print());
+
+      // Download as PDF
+      document
+        .getElementById("downloadBtn")
+        .addEventListener("click", async () => {
+          showAlert("Téléchargement en cours...");
+          // TODO: Implement PDF download
+        });
+
+      // Share DMP
+      document.getElementById("shareBtn").addEventListener("click", () => {
+        showAlert("Fonctionnalité de partage en développement");
+        // TODO: Implement sharing
+      });
+
+      // Load DMP on page load
+      window.addEventListener("DOMContentLoaded", loadDMP);
+    </script>
+  </body>
+</html>

@@ -25,6 +25,7 @@ dist/
 build/
 .next/
 out/
+.vercel/
 
 # Logs
 logs/
@@ -39,9 +40,6 @@ yarn-error.log*
 *.sqlite3
 pgdata/
 
-# Docker
-.dockerignore
-
 # Temporary files
 tmp/
 temp/
@@ -50,3 +48,6 @@ temp/
 # Coverage
 coverage/
 .nyc_output/
+
+# Local nested copy that should not be pushed
+project/
